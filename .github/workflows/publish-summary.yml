@@ -6,6 +6,7 @@ on:
     paths:
       - "summary-inbox/*.json"
       - "static-summaries/workshop-chest-spine-link-7c9e4b21/index.html"
+      - "static-summaries/workshop-spine-chest-carry-58b3e41d/index.html"
       - "scripts/render-summary.mjs"
       - ".github/workflows/publish-summary.yml"
   workflow_dispatch:
@@ -37,10 +38,12 @@ jobs:
       - name: Validate and render summaries
         run: node scripts/render-summary.mjs --all
 
-      - name: Include reviewed workshop summary
+      - name: Include reviewed workshop summaries
         run: |
           mkdir -p public/s/workshop-chest-spine-link-7c9e4b21
           cp static-summaries/workshop-chest-spine-link-7c9e4b21/index.html public/s/workshop-chest-spine-link-7c9e4b21/index.html
+          mkdir -p public/s/workshop-spine-chest-carry-58b3e41d
+          cp static-summaries/workshop-spine-chest-carry-58b3e41d/index.html public/s/workshop-spine-chest-carry-58b3e41d/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
