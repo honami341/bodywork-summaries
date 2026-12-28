@@ -7,6 +7,7 @@ on:
       - "summary-inbox/*.json"
       - "static-summaries/workshop-chest-spine-link-7c9e4b21/index.html"
       - "static-summaries/workshop-spine-chest-carry-58b3e41d/index.html"
+      - "static-summaries/arm-support-toe-step-6fb8d2ac.pdf"
       - "scripts/render-summary.mjs"
       - ".github/workflows/publish-summary.yml"
   workflow_dispatch:
@@ -38,12 +39,13 @@ jobs:
       - name: Validate and render summaries
         run: node scripts/render-summary.mjs --all
 
-      - name: Include reviewed workshop summaries
+      - name: Include reviewed static summaries
         run: |
           mkdir -p public/s/workshop-chest-spine-link-7c9e4b21
           cp static-summaries/workshop-chest-spine-link-7c9e4b21/index.html public/s/workshop-chest-spine-link-7c9e4b21/index.html
           mkdir -p public/s/workshop-spine-chest-carry-58b3e41d
           cp static-summaries/workshop-spine-chest-carry-58b3e41d/index.html public/s/workshop-spine-chest-carry-58b3e41d/index.html
+          cp static-summaries/arm-support-toe-step-6fb8d2ac.pdf public/s/arm-support-toe-step-6fb8d2ac.pdf
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
